@@ -75,6 +75,21 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 .empty-section h2{margin-bottom:0}
 @media(max-width:760px){.prose-entry{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:12px}.prose-title{grid-column:2/-1}.prose-quote{font-size:15px}}
 @media(max-width:480px){.prose-entry{grid-template-columns:24px minmax(0,1fr);gap:12px}.prose-quote,.prose-title{grid-column:2}.project-heading{flex-wrap:wrap}.project-date{margin-left:auto}}
+
+/* V8 / Piano video and photography. */
+.piano-video{display:block;width:min(100%,480px);overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#080a22b8;color:#fff;transition:transform .2s ease,box-shadow .2s ease}
+.piano-video:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 12px 30px #0006}
+.piano-video:active{transform:scale(.97)}
+.video-preview{display:block;position:relative;aspect-ratio:16/9;background:#161a35;overflow:hidden}
+.video-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.video-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:60px;height:44px;border-radius:13px;background:#090b22c9;border:1px solid #ffffff90;color:white;transition:background .2s}
+.video-play svg{width:27px;height:27px}.piano-video:hover .video-play{background:#e62942}
+.video-caption{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 16px;color:white;font-size:16px;font-weight:650;line-height:1.5}.video-caption small{color:var(--accent);font-size:12px;white-space:nowrap;font-weight:400}
+.photo-gallery{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}
+.photo-gallery img{aspect-ratio:1017/815;object-fit:cover;object-position:center}
+@media(max-width:700px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.video-caption{font-size:14px}}
+@media(max-width:410px){.photo-gallery{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.piano-video,.video-play{transition:none}.piano-video:hover,.piano-video:active{transform:none}}
 </style></head><body>
 <header><div class="nav-inner"><a class="brand" href="#home">SZ <span>/ MANGO</span></a><div class="header-quote">L'existence précède l'essence.</div><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#academic">Academic</a><a href="#creativity">Creativity</a></nav></div></header>
 <main id="home">
@@ -199,6 +214,13 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 <audio preload="metadata" src="audio/SunShower_Audio.mp3"></audio><p class="audio-error" role="status" hidden></p>
 </div></article>
 </div></section>
+<section class="creativity-subsection" id="piano">
+<p class="eyebrow">CREATIVITY / PIANO</p><h2>Piano</h2>
+<a class="piano-video" href="https://www.youtube.com/watch?v=xWga8hk_M3A" target="_blank" rel="noopener noreferrer" aria-label="Watch 丸ノ内サディスティック — Keyboard Cover on YouTube (opens in a new tab)">
+<span class="video-preview"><img src="https://i.ytimg.com/vi/xWga8hk_M3A/hqdefault.jpg" alt="Keyboard cover video thumbnail" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5L20 12L8 19Z" fill="currentColor"/></svg></span></span>
+<span class="video-caption"><span>丸ノ内サディスティック | Keyboard Cover</span><small>YouTube ↗</small></span>
+</a>
+</section>
 <section class="creativity-subsection" id="prose-writing">
 <p class="eyebrow">CREATIVITY / WRITING</p><h2>Prose Writing</h2>
 <ol class="prose-list">
@@ -234,8 +256,15 @@ Once everything has become the past, as long as the outcome is good, we always s
 <div class="prose-title"><span lang="zh-Hans">——《雪降》</span><span class="title-en" lang="en">— <cite>Snowfall</cite></span></div>
 </li>
 </ol></section>
-<section class="creativity-subsection empty-section" id="photography"><p class="eyebrow">CREATIVITY / PHOTOGRAPHY</p><h2>Photography</h2></section>
-<section class="creativity-subsection empty-section" id="snowboarding"><p class="eyebrow">CREATIVITY / SNOWBOARDING</p><h2>Snowboarding</h2></section>
+<section class="creativity-subsection" id="photography">
+<p class="eyebrow">CREATIVITY / PHOTOGRAPHY</p><h2>Photography</h2>
+<div class="gallery photo-gallery">
+<figure><a class="zoom-image" href="photo/mountain.jpg" target="_blank" rel="noopener"><img src="photo/mountain.jpg" alt="Mountain" loading="lazy" decoding="async"></a><figcaption>Mountain</figcaption></figure>
+<figure><a class="zoom-image" href="photo/downtown.jpg" target="_blank" rel="noopener"><img src="photo/downtown.jpg" alt="Downtown" loading="lazy" decoding="async"></a><figcaption>Downtown</figcaption></figure>
+<figure><a class="zoom-image" href="photo/fall.jpg" target="_blank" rel="noopener"><img src="photo/fall.jpg" alt="Fall" loading="lazy" decoding="async"></a><figcaption>Fall</figcaption></figure>
+<figure><a class="zoom-image" href="photo/horizon.jpg" target="_blank" rel="noopener"><img src="photo/horizon.jpg" alt="Horizon" loading="lazy" decoding="async"></a><figcaption>Horizon</figcaption></figure>
+<figure><a class="zoom-image" href="photo/torontoisland.jpg" target="_blank" rel="noopener"><img src="photo/torontoisland.jpg" alt="Toronto Island" loading="lazy" decoding="async"></a><figcaption>Toronto Island</figcaption></figure>
+</div></section>
 <section class="creativity-subsection" id="playground"><p class="eyebrow">CREATIVITY / PLAYGROUND</p><h2>Graph studies</h2><div class="lab-grid"><figure><h3>Relational field</h3><canvas aria-label="Animated abstract network of connected points" id="field"></canvas><figcaption>FIG. 01 / RELATIONAL FIELD</figcaption><button id="motion" type="button">Pause motion</button></figure><figure><h3>Geometric graph</h3><p>Explore how a distance threshold changes the connectivity of a geometric graph.</p><label for="threshold">Connection radius: <output for="threshold" id="value">80</output></label><input id="threshold" max="150" min="25" type="range" value="80"/><canvas aria-label="Geometric graph with adjustable connection radius" id="graph"></canvas><p aria-live="polite" id="stats"></p></figure></div></section></section></div></div>
 </main><footer>© 2026 Sihan Zhou <span>Also known as Mango.</span></footer>
 <dialog class="lightbox" id="lightbox" aria-label="Image preview"><button type="button" class="lightbox-close" aria-label="Close image preview" autofocus>×</button><img class="lightbox-image" alt=""><p class="lightbox-caption"></p></dialog>
