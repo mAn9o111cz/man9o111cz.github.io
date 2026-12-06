@@ -90,16 +90,55 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 @media(max-width:700px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.video-caption{font-size:14px}}
 @media(max-width:410px){.photo-gallery{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.piano-video,.video-play{transition:none}.piano-video:hover,.piano-video:active{transform:none}}
+
+/* V9 / Paper, education and SAKI sticker. */
+.paper-entry{margin:22px 0 4px;padding:17px 19px;border:1px solid var(--line);border-left:3px solid #a8a6de;border-radius:10px;background:#11162f80}
+.paper-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px 24px}
+.paper-title{color:#fff;font-size:18px;font-weight:700;margin:4px 0 0;line-height:1.4}
+.paper-title a{color:#fff}.paper-title a:hover{color:var(--accent)}
+.paper-details{display:flex;flex-direction:column;gap:3px;text-align:right;color:var(--muted);font-size:13px;line-height:1.5}
+.paper-description{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.education-entry{margin:0 0 24px}.education-entry h3{margin-bottom:7px}.education-entry p{margin:0 0 8px}.education-courses{font-size:14px;line-height:1.7}.education-award{font-size:14px;color:#e4e6f9}
+/* The sticker is outside the portrait's left edge and shares its bottom edge. */
+.portrait{position:relative;isolation:isolate}
+.portrait img.saki-sticker{position:absolute;right:calc(100% + 5px);bottom:0;width:clamp(62px,8vw,112px);height:auto;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:transparent;pointer-events:none}
+@media(min-width:701px) and (max-width:1050px){.hero{gap:clamp(72px,9vw,108px)}.portrait img.saki-sticker{width:clamp(60px,7.5vw,85px)}}
+@media(max-width:700px){.portrait{justify-self:start;margin-left:clamp(66px,18vw,92px);max-width:min(205px,calc(100% - 96px))}.portrait img.saki-sticker{width:clamp(60px,16vw,82px);right:calc(100% + 4px)}.paper-head{gap:10px}.paper-title{font-size:16px}.paper-details{font-size:12px}.paper-entry{padding:14px}}
 </style></head><body>
 <header><div class="nav-inner"><a class="brand" href="#home">SZ <span>/ MANGO</span></a><div class="header-quote">L'existence précède l'essence.</div><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#academic">Academic</a><a href="#creativity">Creativity</a></nav></div></header>
 <main id="home">
-<section aria-labelledby="name" class="hero"><div><p class="eyebrow">TORONTO / COMPUTER SCIENCE</p><h1 id="name">Sihan <em>(Cynthia)</em> Zhou</h1><p class="lead">Undergraduate student at the University of Toronto, interested in machine learning and mathematics.</p><div class="links"><a href="mailto:cynthiash.zhou@mail.utoronto.ca">Email ↗</a><a href="https://github.com/mAn9o111cz">GitHub ↗</a><a href="https://orcid.org/0009-0009-2790-9816">ORCID ↗</a><a href="https://www.linkedin.com/in/cynthia-zhou-339703434/">LinkedIn ↗</a></div></div><figure class="portrait"><img alt="Portrait of Sihan Zhou" fetchpriority="high" src="images/portrait.png"/></figure></section><nav aria-label="Explore sections" class="art-nav">
+<section aria-labelledby="name" class="hero"><div><p class="eyebrow">TORONTO / COMPUTER SCIENCE</p><h1 id="name">Sihan <em>(Cynthia)</em> Zhou</h1><p class="lead">Undergraduate researcher and computer science student at the University of Toronto, interested in machine learning.</p><div class="links"><a href="mailto:cynthiash.zhou@mail.utoronto.ca">Email ↗</a><a href="https://github.com/mAn9o111cz">GitHub ↗</a><a href="https://orcid.org/0009-0009-2790-9816">ORCID ↗</a><a href="https://www.linkedin.com/in/cynthia-zhou-339703434/">LinkedIn ↗</a></div></div><figure class="portrait"><img alt="Portrait of Sihan Zhou" fetchpriority="high" src="images/portrait.png"/>
+<img class="saki-sticker" src="images/saki.png" alt="" aria-hidden="true" decoding="async" width="756" height="784"/>
+</figure></section><nav aria-label="Explore sections" class="art-nav">
 <a class="art-link" href="#research"><span class="art-face"><img alt="" decoding="async" src="images/abstract.png"/><span class="art-label">Research</span></span></a>
 <a class="art-link" href="#academic"><span class="art-face"><img alt="" decoding="async" src="images/flower.png"/><span class="art-label">Academic</span></span></a>
 <a class="art-link" href="#creativity"><span class="art-face"><img alt="" decoding="async" src="images/butterfly.png"/><span class="art-label">Creativity</span></span></a>
 </nav>
-<div class="panel-wrap"><div class="panel"><section class="destination" id="research" tabindex="-1"><p class="eyebrow">01 / RESEARCH</p><h2>Current research</h2><article><p class="meta">ONGOING · INDEPENDENT RESEARCH COLLABORATION</p><h3>Memory in streaming vision-language models</h3><p>Investigating information retention under streaming constraints, with a focus on benchmark development, failure analysis, and structured memory mechanisms.</p></article><article><p class="meta">ONGOING · USRP</p><h3>Undergraduate Student Research Program</h3><p>Research mentorship in world models and video understanding.</p></article></section></div></div>
-<div class="panel-wrap"><div class="panel"><section class="destination" id="academic" tabindex="-1"><span id="background"></span><p class="eyebrow">02 / ACADEMIC</p><h2>Education &amp; academic interests</h2><h3>University of Toronto</h3><p>Undergraduate studies in computer science and mathematics · 2026–present</p><dl><dt>Programming</dt><dd>Python, C++, Java</dd><dt>Frameworks</dt><dd>PyTorch, NumPy</dd><dt>Mathematics</dt><dd>Linear algebra, analysis, graph theory, combinatorics, algorithms</dd><dt>Tools</dt><dd>GitHub, LaTeX</dd></dl><div class="academic-block"><h3>Broader interests</h3><div class="tags"><span>Representation Learning</span><span>Memory &amp; Reasoning</span><span>Embodied AI</span><span>Reinforcement Learning</span></div></div></section></div></div>
+<div class="panel-wrap"><div class="panel"><!-- Research: future RA experience and papers beneath their corresponding research entries. -->
+<section class="destination" id="research" tabindex="-1"><p class="eyebrow">01 / RESEARCH</p><h2>Current research</h2><article><p class="meta">ONGOING · INDEPENDENT RESEARCH COLLABORATION</p><h3>Memory in streaming vision-language models</h3><p>Investigating information retention under streaming constraints, with a focus on benchmark development, failure analysis, and structured memory mechanisms.</p>
+<!-- PAPER TODO: When the paper is public, replace the placeholder with the full title, link, date, author position and a two-to-three-sentence abstract summary. Keep papers with their corresponding research projects. -->
+<div class="paper-entry" id="paper-placeholder">
+<p class="meta">PAPER / IN PREPARATION</p>
+<div class="paper-head">
+<h4 class="paper-title">Paper title</h4>
+<div class="paper-details"><span class="paper-date">Date</span><span class="paper-role">Author position</span></div>
+</div>
+<p class="paper-description">Short description.</p>
+</div>
+</article><article><p class="meta">ONGOING · USRP</p><h3>Undergraduate Student Research Program</h3><p>Research mentorship in world models and video understanding.</p></article></section></div></div>
+<div class="panel-wrap"><div class="panel"><!-- Academic: future TA experience belongs in this section. -->
+<section class="destination" id="academic" tabindex="-1"><span id="background"></span><p class="eyebrow">02 / ACADEMIC</p><h2>Education &amp; academic interests</h2><div class="education-entry" id="education-university">
+<h3>University of Toronto</h3>
+<p>Undergraduate studies in computer science and mathematics · 2026–present</p>
+</div>
+<div class="education-entry" id="education-high-school">
+<h3>Beijing 101 Middle School</h3>
+<p>High School Diploma · Sep 2023 – Jul 2026</p>
+<p class="education-courses">AP Calculus BC, AP Computer Science A, AP Computer Science Principles, AP Statistics, AP Physics 1, AP Psychology, AP Art and Design, AP English Language and Composition, AP Macroeconomics.</p>
+<p class="education-award">Awarded the National Silver Medal in the 2024 Physics Bowl (Division 1).</p>
+</div>
+<dl><dt>Programming</dt><dd>Python, C++, Java</dd><dt>Frameworks</dt><dd>PyTorch, NumPy</dd><dt>Mathematics</dt><dd>Linear algebra, analysis, graph theory, combinatorics, algorithms</dd><dt>Tools</dt><dd>GitHub, LaTeX</dd>
+<dt>Languages</dt><dd>Chinese (Native), English (Professional working proficiency), Korean (Basic)</dd></dl><div class="academic-block"><h3>Broader interests</h3><div class="tags"><span>Representation Learning</span><span>Memory &amp; Reasoning</span><span>Embodied AI</span><span>Reinforcement Learning</span></div></div></section></div></div>
 <div class="panel-wrap"><div class="panel"><section class="destination" id="creativity" tabindex="-1"><p class="eyebrow">03 / CREATIVITY</p><h2>Creativity</h2><p class="hobby-line">Piano, music arrangement, photography, prose writing, rhythm games and snowboarding.</p>
 <hr class="project-divider" id="archive" aria-label="Creative portfolio">
 <article class="project" id="flow-maze">
