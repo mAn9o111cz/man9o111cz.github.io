@@ -59,6 +59,22 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 @media(max-width:410px){.document-gallery{grid-template-columns:1fr}.audio-card{grid-template-columns:1fr}.audio-cover{width:min(100%,210px);justify-self:center}.audio-content{padding:2px 0 4px}}
 @media(prefers-reduced-motion:reduce){.audio-play,.audio-cover img{transition:none}.audio-play.is-pressing{animation:none}}
 
+/* V7 / Project chronology and bilingual prose. */
+.project-divider{border:0;border-top:1px solid var(--line);margin:30px 0 24px}
+.project-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}
+.project-heading .meta{margin:0}
+.project-date{font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.07em;color:#fff;white-space:nowrap;text-align:right}
+.prose-list{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:excerpt}
+.prose-entry{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) minmax(110px,.6fr);gap:clamp(12px,2vw,26px);align-items:start;padding:26px 0;border-bottom:1px solid var(--line);counter-increment:excerpt}
+.prose-entry:last-child{border-bottom:0;padding-bottom:0}
+.prose-entry::before{content:counter(excerpt,decimal-leading-zero);font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);letter-spacing:.09em}
+.prose-quote{margin:0;white-space:pre-line;font-family:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;font-size:16px;line-height:1.95;color:#f4f4ff;overflow-wrap:anywhere}
+.prose-quote[lang="en"]{font-style:italic;color:#dce0f3}
+.prose-title{align-self:end;text-align:right;color:#fff;line-height:1.65;font-size:14px;overflow-wrap:anywhere}
+.prose-title span{display:block}.prose-title .title-en{font-style:italic;color:var(--muted);font-family:Georgia,serif}
+.empty-section h2{margin-bottom:0}
+@media(max-width:760px){.prose-entry{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:12px}.prose-title{grid-column:2/-1}.prose-quote{font-size:15px}}
+@media(max-width:480px){.prose-entry{grid-template-columns:24px minmax(0,1fr);gap:12px}.prose-quote,.prose-title{grid-column:2}.project-heading{flex-wrap:wrap}.project-date{margin-left:auto}}
 </style></head><body>
 <header><div class="nav-inner"><a class="brand" href="#home">SZ <span>/ MANGO</span></a><div class="header-quote">L'existence précède l'essence.</div><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#academic">Academic</a><a href="#creativity">Creativity</a></nav></div></header>
 <main id="home">
@@ -69,8 +85,11 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 </nav>
 <div class="panel-wrap"><div class="panel"><section class="destination" id="research" tabindex="-1"><p class="eyebrow">01 / RESEARCH</p><h2>Current research</h2><article><p class="meta">ONGOING · INDEPENDENT RESEARCH COLLABORATION</p><h3>Memory in streaming vision-language models</h3><p>Investigating information retention under streaming constraints, with a focus on benchmark development, failure analysis, and structured memory mechanisms.</p></article><article><p class="meta">ONGOING · USRP</p><h3>Undergraduate Student Research Program</h3><p>Research mentorship in world models and video understanding.</p></article></section></div></div>
 <div class="panel-wrap"><div class="panel"><section class="destination" id="academic" tabindex="-1"><span id="background"></span><p class="eyebrow">02 / ACADEMIC</p><h2>Education &amp; academic interests</h2><h3>University of Toronto</h3><p>Undergraduate studies in computer science and mathematics · 2026–present</p><dl><dt>Programming</dt><dd>Python, C++, Java</dd><dt>Frameworks</dt><dd>PyTorch, NumPy</dd><dt>Mathematics</dt><dd>Linear algebra, analysis, graph theory, combinatorics, algorithms</dd><dt>Tools</dt><dd>GitHub, LaTeX</dd></dl><div class="academic-block"><h3>Broader interests</h3><div class="tags"><span>Representation Learning</span><span>Memory &amp; Reasoning</span><span>Embodied AI</span><span>Reinforcement Learning</span></div></div></section></div></div>
-<div class="panel-wrap"><div class="panel"><section class="destination" id="creativity" tabindex="-1"><p class="eyebrow">03 / CREATIVITY</p><h2>Creativity</h2><p class="hobby-line">Piano, music arrangement, photography, prose writing, rhythm games and snowboarding.</p><h3 id="archive">Selected creative work</h3><p>Visual art, interactive installations and games from high school.</p>
-<article class="project" id="flow-maze"><p class="meta">COLLABORATIVE INSTALLATION</p><h3>Flow Maze</h3><p>An immersive interactive installation combining digital media, facial-expression recognition and generative visuals with physical artwork and sound. My technical contribution included adapting the model and dataset workflow and configuring the development environment.</p>
+<div class="panel-wrap"><div class="panel"><section class="destination" id="creativity" tabindex="-1"><p class="eyebrow">03 / CREATIVITY</p><h2>Creativity</h2><p class="hobby-line">Piano, music arrangement, photography, prose writing, rhythm games and snowboarding.</p>
+<hr class="project-divider" id="archive" aria-label="Creative portfolio">
+<article class="project" id="flow-maze">
+<div class="project-heading"><p class="meta">COLLABORATIVE INSTALLATION</p><span class="project-date">2025.5–2025.6</span></div>
+<h3>Flow Maze</h3><p>An immersive interactive installation combining digital media, facial-expression recognition and generative visuals with physical artwork and sound. My technical contribution included adapting the model and dataset workflow and configuring the development environment.</p>
 <div class="gallery document-gallery">
 <figure><a href="docs/fm1.jpg" class="zoom-image" aria-label="Enlarge Flow Maze — 01"><img src="docs/fm1.jpg" alt="Flow Maze — 01" loading="lazy" decoding="async"></a><figcaption>Flow Maze — 01</figcaption></figure>
 <figure><a href="docs/fm2.jpg" class="zoom-image" aria-label="Enlarge Flow Maze — 02"><img src="docs/fm2.jpg" alt="Flow Maze — 02" loading="lazy" decoding="async"></a><figcaption>Flow Maze — 02</figcaption></figure>
@@ -78,7 +97,9 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 <figure><a href="docs/fm4.jpg" class="zoom-image" aria-label="Enlarge Flow Maze — 04"><img src="docs/fm4.jpg" alt="Flow Maze — 04" loading="lazy" decoding="async"></a><figcaption>Flow Maze — 04</figcaption></figure>
 <figure><a href="docs/fm5.jpg" class="zoom-image" aria-label="Enlarge Flow Maze — 05"><img src="docs/fm5.jpg" alt="Flow Maze — 05" loading="lazy" decoding="async"></a><figcaption>Flow Maze — 05</figcaption></figure>
 </div></article>
-<article class="project" id="game-985"><p class="meta">GAME / ENVIRONMENTAL NARRATIVE</p><h3>985</h3><p>A 3D exploration game set in a Chinese high school, using dreamcore environments and rule-based supernatural narratives to explore academic pressure.</p>
+<article class="project" id="game-985">
+<div class="project-heading"><p class="meta">GAME / ENVIRONMENTAL NARRATIVE</p><span class="project-date">2025.8–2025.9</span></div>
+<h3>985</h3><p>A 3D exploration game set in a Chinese high school, using dreamcore environments and rule-based supernatural narratives to explore academic pressure.</p>
 <div class="links"><a href="https://youtu.be/CnxZCLDf46w" target="_blank" rel="noopener">Video demonstration ↗</a></div>
 <div class="gallery document-gallery">
 <figure><a href="docs/9851.jpg" class="zoom-image" aria-label="Enlarge 985 — 01"><img src="docs/9851.jpg" alt="985 — 01" loading="lazy" decoding="async"></a><figcaption>985 — 01</figcaption></figure>
@@ -87,7 +108,9 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 <figure><a href="docs/9854.jpg" class="zoom-image" aria-label="Enlarge 985 — 04"><img src="docs/9854.jpg" alt="985 — 04" loading="lazy" decoding="async"></a><figcaption>985 — 04</figcaption></figure>
 <figure><a href="docs/9855.jpg" class="zoom-image" aria-label="Enlarge 985 — 05"><img src="docs/9855.jpg" alt="985 — 05" loading="lazy" decoding="async"></a><figcaption>985 — 05</figcaption></figure>
 </div></article>
-<article class="project" id="stray-in-score"><p class="meta">GAME / AUDIO-REACTIVE INTERACTION</p><h3>Stray in Score</h3><p>A 3D-to-2D platform game in which rhythmic obstacles and moving platforms respond to music, set within a composer's dream.</p>
+<article class="project" id="stray-in-score">
+<div class="project-heading"><p class="meta">GAME / AUDIO-REACTIVE INTERACTION</p><span class="project-date">2025.6–2025.8</span></div>
+<h3>Stray in Score</h3><p>A 3D-to-2D platform game in which rhythmic obstacles and moving platforms respond to music, set within a composer's dream.</p>
 <div class="links"><a href="https://youtu.be/cglc_6XQj54" target="_blank" rel="noopener">Video demonstration ↗</a></div>
 <div class="gallery document-gallery">
 <figure><a href="docs/sis1.png" class="zoom-image" aria-label="Enlarge Stray in Score — 01"><img src="docs/sis1.png" alt="Stray in Score — 01" loading="lazy" decoding="async"></a><figcaption>Stray in Score — 01</figcaption></figure>
@@ -176,6 +199,47 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 <audio preload="metadata" src="audio/SunShower_Audio.mp3"></audio><p class="audio-error" role="status" hidden></p>
 </div></article>
 </div></section>
+<section class="creativity-subsection" id="prose-writing">
+<p class="eyebrow">CREATIVITY / WRITING</p><h2>Prose Writing</h2>
+<ol class="prose-list">
+<li class="prose-entry">
+<blockquote class="prose-quote" lang="zh-Hans">我想写很多散文
+没有时间
+如果我被抓进监狱了
+那我可能会写</blockquote>
+<blockquote class="prose-quote" lang="en">I want to write a great deal of prose.
+I have no time.
+If I were thrown into prison,
+then perhaps I would write.</blockquote>
+<div class="prose-title"><span lang="zh-Hans">——《序》</span><span class="title-en" lang="en">— <cite>Preface</cite></span></div>
+</li>
+<li class="prose-entry">
+<blockquote class="prose-quote" lang="zh-Hans">我说我要发明长生不老药
+现在看来也是天真
+人们和事物被洪流推向熵增 可即使时间停下来呢？
+那时的我有想到姥姥姥爷也许也不想停留在这个年纪 这个年纪只是恰好对我来说最好而已</blockquote>
+<blockquote class="prose-quote" lang="en">I said I wanted to invent an elixir of immortality.
+Looking back now, that was naive.
+People and things are swept by the torrent toward increasing entropy. But what if time were to stop?
+Even then, it occurred to me that Grandma and Grandpa might not wish to remain at that age either. It was simply the age that happened to be best for me.</blockquote>
+<div class="prose-title"><span lang="zh-Hans">——《小珠有四个家》</span><span class="title-en" lang="en">— <cite>Pearlie Has Four Homes</cite></span></div>
+</li>
+<li class="prose-entry">
+<blockquote class="prose-quote" lang="zh-Hans">盼着下雪，每每想到，惊觉一年幸福地过去了，然后在希望中迎来下一年，
+
+——但也可能只是看到和卖火柴小女孩相似的光景，因为我们并不知道什么会到来；
+
+当一切成为过去的时候，只要结果是好的，又总会依赖性地把所有的挣扎美化成幸福。</blockquote>
+<blockquote class="prose-quote" lang="en">Looking forward to the snow, each time I think of it, I realize with a start that a year has passed in happiness, and I welcome the next with hope.
+
+— Yet perhaps what I see is only a vision like the Little Match Girl’s, for we do not know what is to come;
+
+Once everything has become the past, as long as the outcome is good, we always seem to fall back on romanticizing all our struggles into happiness.</blockquote>
+<div class="prose-title"><span lang="zh-Hans">——《雪降》</span><span class="title-en" lang="en">— <cite>Snowfall</cite></span></div>
+</li>
+</ol></section>
+<section class="creativity-subsection empty-section" id="photography"><p class="eyebrow">CREATIVITY / PHOTOGRAPHY</p><h2>Photography</h2></section>
+<section class="creativity-subsection empty-section" id="snowboarding"><p class="eyebrow">CREATIVITY / SNOWBOARDING</p><h2>Snowboarding</h2></section>
 <section class="creativity-subsection" id="playground"><p class="eyebrow">CREATIVITY / PLAYGROUND</p><h2>Graph studies</h2><div class="lab-grid"><figure><h3>Relational field</h3><canvas aria-label="Animated abstract network of connected points" id="field"></canvas><figcaption>FIG. 01 / RELATIONAL FIELD</figcaption><button id="motion" type="button">Pause motion</button></figure><figure><h3>Geometric graph</h3><p>Explore how a distance threshold changes the connectivity of a geometric graph.</p><label for="threshold">Connection radius: <output for="threshold" id="value">80</output></label><input id="threshold" max="150" min="25" type="range" value="80"/><canvas aria-label="Geometric graph with adjustable connection radius" id="graph"></canvas><p aria-live="polite" id="stats"></p></figure></div></section></section></div></div>
 </main><footer>© 2026 Sihan Zhou <span>Also known as Mango.</span></footer>
 <dialog class="lightbox" id="lightbox" aria-label="Image preview"><button type="button" class="lightbox-close" aria-label="Close image preview" autofocus>×</button><img class="lightbox-image" alt=""><p class="lightbox-caption"></p></dialog>
