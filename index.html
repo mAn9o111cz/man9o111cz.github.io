@@ -29,6 +29,9 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 .document-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
 .document-gallery img{aspect-ratio:4/3;object-fit:contain}
 .visual-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.visual-gallery a{display:block;aspect-ratio:4/3;overflow:hidden}
+.visual-gallery img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:center}
+@media(max-width:410px){.visual-gallery{grid-template-columns:1fr}}
 .zoom-image{cursor:zoom-in}
 .audio-list{display:grid;gap:18px}
 .audio-card{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,30px);padding:18px!important;border:1px solid var(--line)!important;border-radius:13px;background:#080b24a0;box-shadow:0 9px 28px #02041b24}
@@ -259,6 +262,15 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 <span class="video-preview"><img src="https://i.ytimg.com/vi/xWga8hk_M3A/hqdefault.jpg" alt="Keyboard cover video thumbnail" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5L20 12L8 19Z" fill="currentColor"/></svg></span></span>
 <span class="video-caption"><span>丸ノ内サディスティック | Keyboard Cover</span><small>YouTube ↗</small></span>
 </a>
+</section>
+<section class="creativity-subsection" id="exhibition">
+<p class="eyebrow">CREATIVITY / EXHIBITION</p><h2>Exhibition &amp; Curation</h2>
+<div class="gallery visual-gallery">
+<figure><a href="exhibition/1.jpg" class="zoom-image" aria-label="Enlarge Exhibition — 01"><img src="exhibition/1.jpg" alt="Exhibition — 01" loading="lazy" decoding="async"></a><figcaption>Exhibition — 01</figcaption></figure>
+<figure><a href="exhibition/2.jpg" class="zoom-image" aria-label="Enlarge Exhibition — 02"><img src="exhibition/2.jpg" alt="Exhibition — 02" loading="lazy" decoding="async"></a><figcaption>Exhibition — 02</figcaption></figure>
+<figure><a href="exhibition/3.jpg" class="zoom-image" aria-label="Enlarge Exhibition — 03"><img src="exhibition/3.jpg" alt="Exhibition — 03" loading="lazy" decoding="async"></a><figcaption>Exhibition — 03</figcaption></figure>
+<figure><a href="exhibition/4.jpg" class="zoom-image" aria-label="Enlarge Exhibition — 04"><img src="exhibition/4.jpg" alt="Exhibition — 04" loading="lazy" decoding="async"></a><figcaption>Exhibition — 04</figcaption></figure>
+</div>
 </section>
 <section class="creativity-subsection" id="prose-writing">
 <p class="eyebrow">CREATIVITY / WRITING</p><h2>Prose Writing</h2>
