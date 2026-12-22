@@ -104,16 +104,25 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 .education-entry{margin:0 0 24px}.education-entry h3{margin-bottom:7px}.education-entry p{margin:0 0 8px}.education-courses{font-size:14px;line-height:1.7}.education-award{font-size:14px;color:#e4e6f9}
 /* The sticker is outside the portrait's left edge and shares its bottom edge. */
 .portrait{position:relative;isolation:isolate}
-.portrait img.saki-sticker{position:absolute;right:calc(100% + 5px);bottom:0;width:clamp(74px,9.6vw,134.4px);height:auto;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:transparent;pointer-events:none}
-@media(min-width:701px) and (max-width:1050px){.hero{gap:clamp(72px,9vw,108px)}.portrait img.saki-sticker{width:clamp(72px,9vw,102px)}}
-@media(max-width:700px){.portrait{justify-self:start;margin-left:clamp(66px,18vw,92px);max-width:min(205px,calc(100% - 96px))}.portrait img.saki-sticker{width:clamp(72px,19.2vw,98.4px);right:calc(100% + 4px)}.paper-head{grid-template-columns:minmax(0,1fr);gap:8px}.paper-title{font-size:16px;overflow-wrap:anywhere}.paper-details{font-size:12px;text-align:left;flex-direction:row;flex-wrap:wrap;gap:6px 16px}.paper-entry{padding:14px}}
+.portrait img.hero-sticker{position:absolute;right:calc(100% + 5px);bottom:0;width:clamp(74px,9.6vw,134.4px);height:auto;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:transparent;pointer-events:none}
+@media(min-width:701px) and (max-width:1050px){.hero{gap:clamp(72px,9vw,108px)}.portrait img.hero-sticker{width:clamp(72px,9vw,102px)}}
+@media(max-width:700px){.portrait{justify-self:start;margin-left:clamp(66px,18vw,92px);max-width:min(205px,calc(100% - 96px))}.portrait img.hero-sticker{width:clamp(72px,19.2vw,98.4px);right:calc(100% + 4px)}.paper-head{grid-template-columns:minmax(0,1fr);gap:8px}.paper-title{font-size:16px;overflow-wrap:anywhere}.paper-details{font-size:12px;text-align:left;flex-direction:row;flex-wrap:wrap;gap:6px 16px}.paper-entry{padding:14px}}
+/* SAKI paper sticker: reserve its own column, with metadata immediately to its left. */
+.paper-entry.has-sticker{display:grid;grid-template-columns:minmax(0,1fr) auto clamp(82px,10vw,124px);grid-template-areas:"label label sticker" "title details sticker" "description description sticker";column-gap:20px;align-items:start}
+.paper-entry.has-sticker>.meta{grid-area:label}
+.paper-entry.has-sticker .paper-head{display:contents}
+.paper-entry.has-sticker .paper-title{grid-area:title;min-width:0;overflow-wrap:anywhere}
+.paper-entry.has-sticker .paper-details{grid-area:details;align-self:center}
+.paper-entry.has-sticker .paper-description{grid-area:description}
+.paper-entry.has-sticker>.paper-sticker{grid-area:sticker;display:block;width:100%;height:auto;object-fit:contain;align-self:center;pointer-events:none}
+@media(max-width:700px){.paper-entry.has-sticker{grid-template-columns:minmax(0,1fr) clamp(64px,20vw,88px);grid-template-areas:"label label" "title title" "details sticker" "description sticker";gap:5px 12px}.paper-entry.has-sticker .paper-details{align-self:start}.paper-entry.has-sticker .paper-description{margin-top:4px}}
 </style></head><body>
 <header><div class="nav-inner"><a class="brand" href="#home">SZ <span>/ MANGO</span></a><div class="header-quote">To exist is to iterate.</div><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#academic">Academic</a><a href="#creativity">Creativity</a></nav></div></header>
 <main id="home">
 <section aria-labelledby="name" class="hero"><div><p class="eyebrow">TORONTO / COMPUTER SCIENCE</p><h1 id="name">Sihan <em>(Cynthia)</em> Zhou</h1><p style="color:#d6d8eb;font-size:15px;margin:-8px 0 16px;text-align:left;">From Beijing, China</p><p class="lead">Undergraduate researcher and computer science student at the University of Toronto, interested in machine learning.</p><p class="lead" style="font-size:0.95rem;">
   Interested in computer science, mathematics, physics, art, music, cognitive science, East Asian digital popular culture studies, astronomy, and geography.
 </p><div class="links"><a href="mailto:cynthiash.zhou@mail.utoronto.ca">Email ↗</a><a href="https://github.com/mAn9o111cz">GitHub ↗</a><a href="https://orcid.org/0009-0009-2790-9816">ORCID ↗</a><a href="https://www.linkedin.com/in/cynthia-zhou-339703434/">LinkedIn ↗</a></div></div><figure class="portrait"><img alt="Portrait of Sihan Zhou" fetchpriority="high" src="images/portrait.png"/>
-<img class="saki-sticker" src="images/saki.png" alt="" aria-hidden="true" decoding="async" width="756" height="784"/>
+<img class="hero-sticker" src="images/TsuyukiYuu.png" alt="" aria-hidden="true" decoding="async" width="1094" height="1080"/>
 </figure></section><nav aria-label="Explore sections" class="art-nav">
 <a class="art-link" href="#research"><span class="art-face"><img alt="" decoding="async" src="images/abstract.png"/><span class="art-label">Research</span></span></a>
 <a class="art-link" href="#academic"><span class="art-face"><img alt="" decoding="async" src="images/flower.png"/><span class="art-label">Academic</span></span></a>
@@ -122,13 +131,14 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 <div class="panel-wrap"><div class="panel"><!-- Research: future RA experience and papers beneath their corresponding research entries. -->
 <section class="destination" id="research" tabindex="-1"><p class="eyebrow">01 / RESEARCH</p><h2>Current research</h2><article><p class="meta">ONGOING · INDEPENDENT RESEARCH COLLABORATION</p><h3>Memory in streaming vision-language models</h3><p>Investigating information retention under streaming constraints, with a focus on benchmark development, failure analysis, and structured memory mechanisms.</p>
 <!-- PAPER TODO: When the paper is public, replace the placeholder with the full title, link, date, author position and a two-to-three-sentence abstract summary. Keep papers with their corresponding research projects. -->
-<div class="paper-entry" id="paper-placeholder">
+<div class="paper-entry has-sticker" id="paper-placeholder">
 <p class="meta">PAPER / IN PREPARATION</p>
 <div class="paper-head">
 <h4 class="paper-title">Streaming Analysis of Knowledge Integrity (SAKI)</h4>
 <div class="paper-details"><span class="paper-date">2027.1</span><span class="paper-role">First Author</span></div>
 </div>
 <p class="paper-description">Short description.</p>
+<img class="paper-sticker" src="images/saki.png" alt="" aria-hidden="true" decoding="async" width="756" height="784"/>
 </div>
 </article><article><p class="meta">ONGOING · USRP</p><h3>Undergraduate Student Research Program</h3><p>Research mentorship in world models and video understanding.</p></article></section></div></div>
 <div class="panel-wrap"><div class="panel"><!-- Academic: future TA experience belongs in this section. -->
@@ -375,3 +385,4 @@ musicCards.forEach(card=>{
 });
 
 </script></body></html>
+
