@@ -116,6 +116,34 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 .paper-entry.has-sticker .paper-description{grid-area:description}
 .paper-entry.has-sticker>.paper-sticker{grid-area:sticker;display:block;width:100%;height:auto;object-fit:contain;align-self:center;pointer-events:none}
 @media(max-width:700px){.paper-entry.has-sticker{grid-template-columns:minmax(0,1fr) clamp(64px,20vw,88px);grid-template-areas:"label label" "title title" "details sticker" "description sticker";gap:5px 12px}.paper-entry.has-sticker .paper-details{align-self:start}.paper-entry.has-sticker .paper-description{margin-top:4px}}
+
+/* Cosplay & character art: equal frames, complete images, shared lightbox. */
+.character-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin:20px 0 0}
+.character-gallery a{display:block;aspect-ratio:4/5;overflow:hidden}
+.character-gallery img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center;background:transparent}
+.character-gallery .character-cosplay{background:#a7bde2}
+.character-gallery .character-illustration{background:#fff}
+.character-gallery figcaption{display:flex;flex-direction:column;gap:3px;padding:12px 14px;font-family:inherit;letter-spacing:0;font-size:13px;line-height:1.45}
+.character-gallery figcaption strong{font-size:16px;color:#fff;font-weight:650}
+.character-gallery figcaption span{color:var(--muted)}
+/* Listening archive: a compact, genre-coded catalogue without embedded playback. */
+.listening-intro{margin:-6px 0 20px;color:var(--muted);font-size:14px}
+.listening-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.listening-card{--genre:#c4d5fa;min-width:0;min-height:138px;display:flex;flex-direction:column;gap:7px;padding:16px 17px;border:1px solid var(--line);border-left:2px solid var(--genre);border-radius:10px;background:linear-gradient(135deg,color-mix(in srgb,var(--genre) 10%,transparent),transparent 75%),#11162f8c}
+.listening-lilac{--genre:#c8b3fa}
+.listening-gold{--genre:#ead4a6}
+.listening-teal{--genre:#8edac8}
+.listening-rose{--genre:#f3adca}
+.listening-sky{--genre:#a4def5}
+.listening-amber{--genre:#f2bc8c}
+.listening-magenta{--genre:#eda9f3}
+.listening-violet{--genre:#b9bafa}
+.listening-silver{--genre:#d3dce8}
+.listening-genre{font:11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.055em;text-transform:uppercase;color:var(--genre);margin:0;overflow-wrap:anywhere}
+.listening-title{font-size:clamp(15px,1.65vw,18px);font-weight:690;line-height:1.35;color:#fff;margin:0;overflow-wrap:anywhere}
+.listening-artist{font-size:13px;line-height:1.45;color:var(--muted);margin:auto 0 0;overflow-wrap:anywhere}
+@media(max-width:760px){.listening-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.listening-card{min-height:126px;padding:14px}}
+@media(max-width:460px){.character-gallery{grid-template-columns:1fr;max-width:380px}.listening-grid{grid-template-columns:1fr}.listening-card{min-height:0;gap:6px}}
 </style></head><body>
 <header><div class="nav-inner"><a class="brand" href="#home">SZ <span>/ MANGO</span></a><div class="header-quote">To exist is to iterate.</div><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#academic">Academic</a><a href="#creativity">Creativity</a></nav></div></header>
 <main id="home">
@@ -328,6 +356,63 @@ Once everything has become the past, as long as the outcome is good, we always s
 <figure><a class="zoom-image" href="photo/horizon.jpg" target="_blank" rel="noopener"><img src="photo/horizon.jpg" alt="Horizon" loading="lazy" decoding="async"></a><figcaption>Horizon</figcaption></figure>
 <figure><a class="zoom-image" href="photo/torontoisland.jpg" target="_blank" rel="noopener"><img src="photo/torontoisland.jpg" alt="Toronto Island" loading="lazy" decoding="async"></a><figcaption>Toronto Island</figcaption></figure>
 </div></section>
+<section class="creativity-subsection" id="cosplay-character">
+<p class="eyebrow">CREATIVITY / CHARACTER</p><h2>Cosplay &amp; Character Art</h2>
+<div class="gallery character-gallery">
+<figure><a class="zoom-image character-cosplay" href="images/cos-saki.jpg" aria-label="Enlarge Saki cosplay"><img src="images/cos-saki.jpg" alt="Saki — Cosplay" width="1080" height="1440" loading="lazy" decoding="async"></a><figcaption><strong>Saki</strong><span>Cosplay</span></figcaption></figure>
+<figure><a class="zoom-image character-illustration" href="images/Tsuyuki.jpg" aria-label="Enlarge Tsuyuki Yuu original character illustration"><img src="images/Tsuyuki.jpg" alt="Tsuyuki Yuu — Original character illustration" width="1383" height="1451" loading="lazy" decoding="async"></a><figcaption><strong>Tsuyuki Yuu</strong><span>Original character illustration</span></figcaption></figure>
+</div></section>
+<section class="creativity-subsection" id="listening-archive">
+<p class="eyebrow">CREATIVITY / LISTENING</p><h2>Listening Archive</h2>
+<p class="listening-intro">One selected track from each of nine genres I enjoy.</p>
+<ul class="listening-grid">
+<li class="listening-card listening-lilac">
+  <p class="listening-genre">Midwest Emo</p>
+  <h3 class="listening-title">This Song is Called it’s Called What’s it Called</h3>
+  <p class="listening-artist">Hot Mulligan</p>
+</li>
+<li class="listening-card listening-gold">
+  <p class="listening-genre">Classical</p>
+  <h3 class="listening-title">Suite bergamasque: III. Clair de lune</h3>
+  <p class="listening-artist">Claude Debussy · Walter Gieseking</p>
+</li>
+<li class="listening-card listening-teal">
+  <p class="listening-genre">Math Rock</p>
+  <h3 class="listening-title">Alpenglow</h3>
+  <p class="listening-artist">水中スピカ (Suichu Spica)</p>
+</li>
+<li class="listening-card listening-rose">
+  <p class="listening-genre">ACG Rock</p>
+  <h3 class="listening-title">鳴らす (Narasu)</h3>
+  <p class="listening-artist">millsage</p>
+</li>
+<li class="listening-card listening-sky">
+  <p class="listening-genre">Kawaii Future Bass</p>
+  <h3 class="listening-title">Constant Moderato</h3>
+  <p class="listening-artist">Mitsukiyo</p>
+</li>
+<li class="listening-card listening-amber">
+  <p class="listening-genre">Metalcore</p>
+  <h3 class="listening-title">Marigold</h3>
+  <p class="listening-artist">Periphery</p>
+</li>
+<li class="listening-card listening-magenta">
+  <p class="listening-genre">K-pop</p>
+  <h3 class="listening-title">Supernova</h3>
+  <p class="listening-artist">aespa</p>
+</li>
+<li class="listening-card listening-violet">
+  <p class="listening-genre">Rhythm Game Music</p>
+  <h3 class="listening-title">Grimheart (Original Mix)</h3>
+  <p class="listening-artist">Puru</p>
+</li>
+<li class="listening-card listening-silver">
+  <p class="listening-genre">Instrumental Progressive Rock</p>
+  <h3 class="listening-title">Playing God</h3>
+  <p class="listening-artist">Polyphia</p>
+</li>
+</ul>
+</section>
 <section class="creativity-subsection" id="playground"><p class="eyebrow">CREATIVITY / PLAYGROUND</p><h2>Graph studies</h2><div class="lab-grid"><figure><h3>Relational field</h3><canvas aria-label="Animated abstract network of connected points" id="field"></canvas><figcaption>FIG. 01 / RELATIONAL FIELD</figcaption><button id="motion" type="button">Pause motion</button></figure><figure><h3>Geometric graph</h3><p>Explore how a distance threshold changes the connectivity of a geometric graph.</p><label for="threshold">Connection radius: <output for="threshold" id="value">80</output></label><input id="threshold" max="150" min="25" type="range" value="80"/><canvas aria-label="Geometric graph with adjustable connection radius" id="graph"></canvas><p aria-live="polite" id="stats"></p></figure></div></section></section></div></div>
 </main><footer>© 2026 Sihan Zhou <span>Also known as Mango.</span></footer>
 <dialog class="lightbox" id="lightbox" aria-label="Image preview"><button type="button" class="lightbox-close" aria-label="Close image preview" autofocus>×</button><img class="lightbox-image" alt=""><p class="lightbox-caption"></p></dialog>
@@ -385,4 +470,5 @@ musicCards.forEach(card=>{
 });
 
 </script></body></html>
+
 
