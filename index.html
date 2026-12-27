@@ -126,24 +126,33 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 .character-gallery figcaption{display:flex;flex-direction:column;gap:3px;padding:12px 14px;font-family:inherit;letter-spacing:0;font-size:13px;line-height:1.45}
 .character-gallery figcaption strong{font-size:16px;color:#fff;font-weight:650}
 .character-gallery figcaption span{color:var(--muted)}
-/* Listening archive: a compact, genre-coded catalogue without embedded playback. */
+/* Listening archive: album artwork is the circular play control. */
 .listening-intro{margin:-6px 0 20px;color:var(--muted);font-size:14px}
-.listening-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.listening-card{--genre:#c4d5fa;min-width:0;min-height:138px;display:flex;flex-direction:column;gap:7px;padding:16px 17px;border:1px solid var(--line);border-left:2px solid var(--genre);border-radius:10px;background:linear-gradient(135deg,color-mix(in srgb,var(--genre) 10%,transparent),transparent 75%),#11162f8c}
-.listening-lilac{--genre:#c8b3fa}
-.listening-gold{--genre:#ead4a6}
-.listening-teal{--genre:#8edac8}
-.listening-rose{--genre:#f3adca}
-.listening-sky{--genre:#a4def5}
-.listening-amber{--genre:#f2bc8c}
-.listening-magenta{--genre:#eda9f3}
-.listening-violet{--genre:#b9bafa}
-.listening-silver{--genre:#d3dce8}
-.listening-genre{font:11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.055em;text-transform:uppercase;color:var(--genre);margin:0;overflow-wrap:anywhere}
-.listening-title{font-size:clamp(15px,1.65vw,18px);font-weight:690;line-height:1.35;color:#fff;margin:0;overflow-wrap:anywhere}
-.listening-artist{font-size:13px;line-height:1.45;color:var(--muted);margin:auto 0 0;overflow-wrap:anywhere}
-@media(max-width:760px){.listening-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.listening-card{min-height:126px;padding:14px}}
-@media(max-width:460px){.character-gallery{grid-template-columns:1fr;max-width:380px}.listening-grid{grid-template-columns:1fr}.listening-card{min-height:0;gap:6px}}
+.listening-grid-wrap{overflow-x:auto;max-width:100%;padding:2px 1px 10px;scrollbar-color:#929ab880 transparent;scrollbar-width:thin}
+.listening-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;min-width:760px}
+.listening-card{--disc-size:76px;min-width:0;min-height:174px;display:grid;grid-template-columns:minmax(0,1fr) var(--disc-size);grid-template-rows:1fr auto;align-items:start;gap:8px 12px;padding:14px 15px;border:1px solid var(--line);border-radius:10px;background:#080b24a0;box-shadow:0 9px 28px #02041b24}
+.listening-info{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-self:start}
+.listening-title{font-size:clamp(14px,1.45vw,17px);font-weight:700;line-height:1.28;color:#fff;margin:0;overflow-wrap:anywhere}
+.listening-artist{font-size:12px;line-height:1.4;color:#eef0ff;margin:0;overflow-wrap:anywhere}
+.listening-feeling{font-size:12px;line-height:1.45;min-height:2.9em;margin:3px 0 0;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
+.listening-card .audio-play.listening-play{grid-column:2;grid-row:1;position:relative;isolation:isolate;overflow:hidden;width:var(--disc-size);height:var(--disc-size);min-width:0;align-self:start;justify-self:end;flex-basis:auto;border:2.5px solid #ffffff;border-radius:50%;color:#fff;background:#11162d;box-shadow:0 5px 16px #0005;padding:0}
+.listening-play img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 50%;z-index:-2;pointer-events:none}
+.listening-play::before{content:"";position:absolute;inset:0;border-radius:50%;background:#0003;z-index:-1;pointer-events:none}
+.listening-card .audio-play.listening-play:hover:not(:disabled){box-shadow:0 0 0 3px #ffffff25,0 5px 16px #0005}
+.listening-card .audio-play.listening-play:disabled{cursor:default;opacity:1;transform:none}
+.listening-card .listening-play .play-symbol,.listening-card .listening-play .pause-symbol{position:relative;z-index:1;color:#fff;opacity:1;filter:drop-shadow(0 1px 3px #000) drop-shadow(0 0 5px #0009);pointer-events:none}
+.listening-card .audio-play.listening-play svg{width:34px;height:34px}
+.listening-card .audio-play.listening-play:focus-visible{outline:2px solid #b8dfff;outline-offset:3px}
+.listening-footer{grid-column:1/-1;grid-row:2;min-width:0;align-self:end}
+.listening-genre{font-size:11px;line-height:1.35;color:var(--muted);margin:0 0 4px;overflow-wrap:anywhere}
+.listening-card .audio-transport{min-width:0;padding:0;margin:0}
+.listening-card .audio-seek{height:4px;margin:3px 0 6px}
+.listening-card .audio-seek::-webkit-slider-thumb{width:10px;height:10px}
+.listening-card .audio-seek::-moz-range-thumb{width:10px;height:10px}
+.listening-card .audio-times{font-size:10px;line-height:1.4}
+.listening-card .audio-error:not([hidden]){grid-column:1/-1;font-size:11px;margin:0;color:#ffd2d2}
+@media(max-width:960px){.listening-card{--disc-size:68px;padding:12px;gap:8px 10px}.listening-card .audio-play.listening-play svg{width:30px;height:30px}}
+@media(max-width:460px){.character-gallery{grid-template-columns:1fr;max-width:380px}}
 </style></head><body>
 <header><div class="nav-inner"><a class="brand" href="#home">SZ <span>/ MANGO</span></a><div class="header-quote">To exist is to iterate.</div><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#academic">Academic</a><a href="#creativity">Creativity</a></nav></div></header>
 <main id="home">
@@ -365,53 +374,159 @@ Once everything has become the past, as long as the outcome is good, we always s
 <section class="creativity-subsection" id="listening-archive">
 <p class="eyebrow">CREATIVITY / LISTENING</p><h2>Listening Archive</h2>
 <p class="listening-intro">One selected track from each of nine genres I enjoy.</p>
+<div class="listening-grid-wrap">
 <ul class="listening-grid">
-<li class="listening-card listening-lilac">
-  <p class="listening-genre">Midwest Emo</p>
-  <h3 class="listening-title">This Song is Called it’s Called What’s it Called</h3>
-  <p class="listening-artist">Hot Mulligan</p>
+<li class="listening-card" data-track="This Song is Called it’s Called What’s it Called">
+  <div class="listening-info">
+    <h3 class="listening-title">This Song is Called it’s Called What’s it Called</h3>
+    <p class="listening-artist">Hot Mulligan</p>
+    <p class="listening-feeling"><!-- Write your reflection here. --></p>
+  </div>
+  <button class="audio-play listening-play" type="button" aria-label="Audio not available for This Song is Called it’s Called What’s it Called" aria-pressed="false" disabled>
+    <img src="audio/ThisSongIsCalled.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+    <span class="play-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L19 12 9 18.5Z" fill="currentColor"/></svg></span><span class="pause-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5H10.5V18.5H7ZM13.5 5.5H17V18.5H13.5Z" fill="currentColor"/></svg></span>
+  </button>
+  <div class="listening-footer">
+    <p class="listening-genre">Midwest Emo</p>
+    <div class="audio-transport"><input class="audio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek This Song is Called it’s Called What’s it Called" disabled><div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">--:--</span></div></div>
+  </div>
 </li>
-<li class="listening-card listening-gold">
-  <p class="listening-genre">Classical</p>
-  <h3 class="listening-title">Suite bergamasque: III. Clair de lune</h3>
-  <p class="listening-artist">Claude Debussy · Walter Gieseking</p>
+<li class="listening-card" data-track="Suite bergamasque: III. Clair de lune" data-audio-ready="true">
+  <div class="listening-info">
+    <h3 class="listening-title">Suite bergamasque: III. Clair de lune</h3>
+    <p class="listening-artist">Claude Debussy</p>
+    <p class="listening-feeling"><!-- Write your reflection here. --></p>
+  </div>
+  <button class="audio-play listening-play" type="button" aria-label="Play Suite bergamasque: III. Clair de lune" aria-pressed="false">
+    <img src="audio/ClairDeLune.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+    <span class="play-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L19 12 9 18.5Z" fill="currentColor"/></svg></span><span class="pause-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5H10.5V18.5H7ZM13.5 5.5H17V18.5H13.5Z" fill="currentColor"/></svg></span>
+  </button>
+  <div class="listening-footer">
+    <p class="listening-genre">Classical</p>
+    <div class="audio-transport"><input class="audio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek Suite bergamasque: III. Clair de lune" disabled><div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">--:--</span></div></div>
+  </div>
+  <audio preload="metadata" src="audio/ClairDeLune.mp3"></audio>
+  <p class="audio-error" role="status" hidden></p>
 </li>
-<li class="listening-card listening-teal">
-  <p class="listening-genre">Math Rock</p>
-  <h3 class="listening-title">Alpenglow</h3>
-  <p class="listening-artist">水中スピカ (Suichu Spica)</p>
+<li class="listening-card" data-track="Alpenglow" data-audio-ready="true">
+  <div class="listening-info">
+    <h3 class="listening-title">Alpenglow</h3>
+    <p class="listening-artist">水中スピカ (Suichu Spica)</p>
+    <p class="listening-feeling"><!-- Write your reflection here. --></p>
+  </div>
+  <button class="audio-play listening-play" type="button" aria-label="Play Alpenglow" aria-pressed="false">
+    <img src="audio/Alpenglow.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+    <span class="play-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L19 12 9 18.5Z" fill="currentColor"/></svg></span><span class="pause-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5H10.5V18.5H7ZM13.5 5.5H17V18.5H13.5Z" fill="currentColor"/></svg></span>
+  </button>
+  <div class="listening-footer">
+    <p class="listening-genre">Math Rock</p>
+    <div class="audio-transport"><input class="audio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek Alpenglow" disabled><div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">--:--</span></div></div>
+  </div>
+  <audio preload="metadata" src="audio/Alpenglow.mp3"></audio>
+  <p class="audio-error" role="status" hidden></p>
 </li>
-<li class="listening-card listening-rose">
-  <p class="listening-genre">ACG Rock</p>
-  <h3 class="listening-title">鳴らす (Narasu)</h3>
-  <p class="listening-artist">millsage</p>
+<li class="listening-card" data-track="鳴らす (Narasu)" data-audio-ready="true">
+  <div class="listening-info">
+    <h3 class="listening-title">鳴らす (Narasu)</h3>
+    <p class="listening-artist">millsage</p>
+    <p class="listening-feeling"><!-- Write your reflection here. --></p>
+  </div>
+  <button class="audio-play listening-play" type="button" aria-label="Play 鳴らす (Narasu)" aria-pressed="false">
+    <img src="audio/Narasu.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+    <span class="play-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L19 12 9 18.5Z" fill="currentColor"/></svg></span><span class="pause-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5H10.5V18.5H7ZM13.5 5.5H17V18.5H13.5Z" fill="currentColor"/></svg></span>
+  </button>
+  <div class="listening-footer">
+    <p class="listening-genre">ACG Rock</p>
+    <div class="audio-transport"><input class="audio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek 鳴らす (Narasu)" disabled><div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">--:--</span></div></div>
+  </div>
+  <audio preload="metadata" src="audio/Narasu.mp3"></audio>
+  <p class="audio-error" role="status" hidden></p>
 </li>
-<li class="listening-card listening-sky">
-  <p class="listening-genre">Kawaii Future Bass</p>
-  <h3 class="listening-title">Constant Moderato</h3>
-  <p class="listening-artist">Mitsukiyo</p>
+<li class="listening-card" data-track="Constant Moderato">
+  <div class="listening-info">
+    <h3 class="listening-title">Constant Moderato</h3>
+    <p class="listening-artist">ミツキヨ (Mitsukiyo)</p>
+    <p class="listening-feeling"><!-- Write your reflection here. --></p>
+  </div>
+  <button class="audio-play listening-play" type="button" aria-label="Audio not available for Constant Moderato" aria-pressed="false" disabled>
+    <img src="audio/Constant.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+    <span class="play-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L19 12 9 18.5Z" fill="currentColor"/></svg></span><span class="pause-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5H10.5V18.5H7ZM13.5 5.5H17V18.5H13.5Z" fill="currentColor"/></svg></span>
+  </button>
+  <div class="listening-footer">
+    <p class="listening-genre">Kawaii Future Bass</p>
+    <div class="audio-transport"><input class="audio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek Constant Moderato" disabled><div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">--:--</span></div></div>
+  </div>
 </li>
-<li class="listening-card listening-amber">
-  <p class="listening-genre">Metalcore</p>
-  <h3 class="listening-title">Marigold</h3>
-  <p class="listening-artist">Periphery</p>
+<li class="listening-card" data-track="Marigold" data-audio-ready="true">
+  <div class="listening-info">
+    <h3 class="listening-title">Marigold</h3>
+    <p class="listening-artist">Periphery</p>
+    <p class="listening-feeling"><!-- Write your reflection here. --></p>
+  </div>
+  <button class="audio-play listening-play" type="button" aria-label="Play Marigold" aria-pressed="false">
+    <img src="audio/Marigold.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+    <span class="play-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L19 12 9 18.5Z" fill="currentColor"/></svg></span><span class="pause-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5H10.5V18.5H7ZM13.5 5.5H17V18.5H13.5Z" fill="currentColor"/></svg></span>
+  </button>
+  <div class="listening-footer">
+    <p class="listening-genre">Metalcore</p>
+    <div class="audio-transport"><input class="audio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek Marigold" disabled><div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">--:--</span></div></div>
+  </div>
+  <audio preload="metadata" src="audio/Marigold.mp3"></audio>
+  <p class="audio-error" role="status" hidden></p>
 </li>
-<li class="listening-card listening-magenta">
-  <p class="listening-genre">K-pop</p>
-  <h3 class="listening-title">Supernova</h3>
-  <p class="listening-artist">aespa</p>
+<li class="listening-card" data-track="Supernova" data-audio-ready="true">
+  <div class="listening-info">
+    <h3 class="listening-title">Supernova</h3>
+    <p class="listening-artist">aespa</p>
+    <p class="listening-feeling"><!-- Write your reflection here. --></p>
+  </div>
+  <button class="audio-play listening-play" type="button" aria-label="Play Supernova" aria-pressed="false">
+    <img src="audio/Supernova.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+    <span class="play-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L19 12 9 18.5Z" fill="currentColor"/></svg></span><span class="pause-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5H10.5V18.5H7ZM13.5 5.5H17V18.5H13.5Z" fill="currentColor"/></svg></span>
+  </button>
+  <div class="listening-footer">
+    <p class="listening-genre">K-pop</p>
+    <div class="audio-transport"><input class="audio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek Supernova" disabled><div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">--:--</span></div></div>
+  </div>
+  <audio preload="metadata" src="audio/Supernova.mp3"></audio>
+  <p class="audio-error" role="status" hidden></p>
 </li>
-<li class="listening-card listening-violet">
-  <p class="listening-genre">Rhythm Game Music</p>
-  <h3 class="listening-title">Grimheart (Original Mix)</h3>
-  <p class="listening-artist">Puru</p>
+<li class="listening-card" data-track="Grimheart (Original Mix)" data-audio-ready="true">
+  <div class="listening-info">
+    <h3 class="listening-title">Grimheart (Original Mix)</h3>
+    <p class="listening-artist">Puru</p>
+    <p class="listening-feeling"><!-- Write your reflection here. --></p>
+  </div>
+  <button class="audio-play listening-play" type="button" aria-label="Play Grimheart (Original Mix)" aria-pressed="false">
+    <img src="audio/Grimheart.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+    <span class="play-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L19 12 9 18.5Z" fill="currentColor"/></svg></span><span class="pause-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5H10.5V18.5H7ZM13.5 5.5H17V18.5H13.5Z" fill="currentColor"/></svg></span>
+  </button>
+  <div class="listening-footer">
+    <p class="listening-genre">Rhythm Game Music</p>
+    <div class="audio-transport"><input class="audio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek Grimheart (Original Mix)" disabled><div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">--:--</span></div></div>
+  </div>
+  <audio preload="metadata" src="audio/Grimheart.mp3"></audio>
+  <p class="audio-error" role="status" hidden></p>
 </li>
-<li class="listening-card listening-silver">
-  <p class="listening-genre">Instrumental Progressive Rock</p>
-  <h3 class="listening-title">Playing God</h3>
-  <p class="listening-artist">Polyphia</p>
+<li class="listening-card" data-track="Playing God" data-audio-ready="true">
+  <div class="listening-info">
+    <h3 class="listening-title">Playing God</h3>
+    <p class="listening-artist">Polyphia</p>
+    <p class="listening-feeling"><!-- Write your reflection here. --></p>
+  </div>
+  <button class="audio-play listening-play" type="button" aria-label="Play Playing God" aria-pressed="false">
+    <img src="audio/PlayingGod.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+    <span class="play-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5L19 12 9 18.5Z" fill="currentColor"/></svg></span><span class="pause-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5H10.5V18.5H7ZM13.5 5.5H17V18.5H13.5Z" fill="currentColor"/></svg></span>
+  </button>
+  <div class="listening-footer">
+    <p class="listening-genre">Instrumental Progressive Rock</p>
+    <div class="audio-transport"><input class="audio-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek Playing God" disabled><div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">--:--</span></div></div>
+  </div>
+  <audio preload="metadata" src="audio/PlayingGod.mp3"></audio>
+  <p class="audio-error" role="status" hidden></p>
 </li>
 </ul>
+</div>
 </section>
 <section class="creativity-subsection" id="playground"><p class="eyebrow">CREATIVITY / PLAYGROUND</p><h2>Graph studies</h2><div class="lab-grid"><figure><h3>Relational field</h3><canvas aria-label="Animated abstract network of connected points" id="field"></canvas><figcaption>FIG. 01 / RELATIONAL FIELD</figcaption><button id="motion" type="button">Pause motion</button></figure><figure><h3>Geometric graph</h3><p>Explore how a distance threshold changes the connectivity of a geometric graph.</p><label for="threshold">Connection radius: <output for="threshold" id="value">80</output></label><input id="threshold" max="150" min="25" type="range" value="80"/><canvas aria-label="Geometric graph with adjustable connection radius" id="graph"></canvas><p aria-live="polite" id="stats"></p></figure></div></section></section></div></div>
 </main><footer>© 2026 Sihan Zhou <span>Also known as Mango.</span></footer>
@@ -452,7 +567,7 @@ lightbox.querySelector('.lightbox-close').addEventListener('click',()=>lightbox.
 lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close()});
 lightbox.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;lightboxImage.removeAttribute('src');if(zoomTrigger)zoomTrigger.focus({preventScroll:true});zoomTrigger=null;});
 /* V5 / Audio cards: native media engine, custom accessible controls. */
-const musicCards=[...document.querySelectorAll('.audio-card')];
+const musicCards=[...document.querySelectorAll('.audio-card, .listening-card[data-audio-ready]')];
 const formatAudioTime=seconds=>Number.isFinite(seconds)&&seconds>=0?`${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`:'--:--';
 musicCards.forEach(card=>{
  const audio=card.querySelector('audio'),btn=card.querySelector('.audio-play'),seek=card.querySelector('.audio-seek'),current=card.querySelector('.audio-current'),duration=card.querySelector('.audio-duration'),error=card.querySelector('.audio-error'),name=card.dataset.track;
@@ -470,5 +585,6 @@ musicCards.forEach(card=>{
 });
 
 </script></body></html>
+
 
 
