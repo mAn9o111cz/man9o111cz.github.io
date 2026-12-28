@@ -198,10 +198,10 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 <dt>Languages</dt><dd>Chinese (Native), English (Professional working proficiency), Korean (Basic)</dd></dl><hr class="project-divider"><div class="academic-block"><h3>Broader interests</h3><div class="tags"><span>Representation Learning</span><span>Memory &amp; Reasoning</span><span>Embodied AI</span><span>Reinforcement Learning</span></div></div>
 <hr class="project-divider">
 <div class="academic-block science-archive" id="science-archive">
-  <h3>Scientific Narratives <span class="science-heading-zh" lang="zh-Hans">科学叙事</span></h3>
+  <h3>Scientific Narratives</h3>
   <div class="science-grid">
     <a class="science-tile science-tone-cs science-press" href="academic/computer-science/">
-      <span class="science-tile-text"><strong>Computer Science</strong><span lang="zh-Hans">计算机科学</span></span>
+      <span class="science-tile-text"><strong>Computer Science</strong></span>
       <span class="science-arrow" aria-hidden="true">↗</span>
     </a>
     <a class="science-tile science-tone-math science-press" href="academic/mathematics/">
@@ -209,19 +209,19 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
       <span class="science-arrow" aria-hidden="true">↗</span>
     </a>
     <a class="science-tile science-tone-cog science-press" href="academic/cognitive-science/">
-      <span class="science-tile-text"><strong>Cognitive Science</strong><span lang="zh-Hans">认知科学</span></span>
+      <span class="science-tile-text"><strong>Cognitive Science</strong></span>
       <span class="science-arrow" aria-hidden="true">↗</span>
     </a>
     <a class="science-tile science-tone-physics science-press" href="academic/physics-engineering/">
-      <span class="science-tile-text"><strong>Physics &amp; Engineering</strong><span lang="zh-Hans">物理与工程学</span></span>
+      <span class="science-tile-text"><strong>Physics &amp; Engineering</strong></span>
       <span class="science-arrow" aria-hidden="true">↗</span>
     </a>
     <a class="science-tile science-tone-astro science-press" href="academic/astronomy-geography/">
-      <span class="science-tile-text"><strong>Astronomy &amp; Physical Geography</strong><span lang="zh-Hans">天文与自然地理</span></span>
+      <span class="science-tile-text"><strong>Astronomy &amp; Physical Geography</strong></span>
       <span class="science-arrow" aria-hidden="true">↗</span>
     </a>
     <a class="science-tile science-tone-culture science-press" href="academic/culture-arts/">
-      <span class="science-tile-text"><strong>Cultural Studies &amp; Arts</strong><span lang="zh-Hans">文化研究与艺术</span></span>
+      <span class="science-tile-text"><strong>Cultural Studies &amp; Arts</strong></span>
       <span class="science-arrow" aria-hidden="true">↗</span>
     </a>
   </div>
@@ -565,7 +565,14 @@ Once everything has become the past, as long as the outcome is good, we always s
 </div>
 </section>
 <section class="creativity-subsection" id="playground"><p class="eyebrow">CREATIVITY / PLAYGROUND</p><h2>Graph studies</h2><div class="lab-grid"><figure><h3>Relational field</h3><canvas aria-label="Animated abstract network of connected points" id="field"></canvas><figcaption>FIG. 01 / RELATIONAL FIELD</figcaption><button id="motion" type="button">Pause motion</button></figure><figure><h3>Geometric graph</h3><p>Explore how a distance threshold changes the connectivity of a geometric graph.</p><label for="threshold">Connection radius: <output for="threshold" id="value">80</output></label><input id="threshold" max="150" min="25" type="range" value="80"/><canvas aria-label="Geometric graph with adjustable connection radius" id="graph"></canvas><p aria-live="polite" id="stats"></p></figure></div></section></section></div></div>
-</main><footer>© 2026 Sihan Zhou <span>Also known as Mango.</span></footer>
+</main>
+<footer style="flex-wrap:wrap;">
+  <span>© 2026 Sihan Zhou</span>
+  <span>Also known as Mango.</span>
+  <p style="flex:0 0 100%;margin:8px 0 0;font-size:12px;line-height:1.8;opacity:0.8;">
+    Most long-form literary and narrative texts on this website are originally written in Chinese by the author and translated into English with the assistance of GPT.
+  </p>
+</footer>
 <dialog class="lightbox" id="lightbox" aria-label="Image preview"><button type="button" class="lightbox-close" aria-label="Close image preview" autofocus>×</button><img class="lightbox-image" alt=""><p class="lightbox-caption"></p></dialog>
 <script>
 const field=document.querySelector('#field'),graph=document.querySelector('#graph'),slider=document.querySelector('#threshold'),motion=document.querySelector('#motion');
