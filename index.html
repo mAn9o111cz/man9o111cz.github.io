@@ -117,15 +117,37 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 .paper-entry.has-sticker>.paper-sticker{grid-area:sticker;display:block;width:100%;height:auto;object-fit:contain;align-self:center;pointer-events:none}
 @media(max-width:700px){.paper-entry.has-sticker{grid-template-columns:minmax(0,1fr) clamp(64px,20vw,88px);grid-template-areas:"label label" "title title" "details sticker" "description sticker";gap:5px 12px}.paper-entry.has-sticker .paper-details{align-self:start}.paper-entry.has-sticker .paper-description{margin-top:4px}}
 
-/* Cosplay & character art: equal frames, complete images, shared lightbox. */
-.character-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin:20px 0 0}
+/* Cosplay and original character profile — independent sections. */
+.character-gallery{grid-template-columns:minmax(0,1fr);gap:16px;max-width:372px;margin:20px 0 0}
 .character-gallery a{display:block;aspect-ratio:4/5;overflow:hidden}
 .character-gallery img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center;background:transparent}
 .character-gallery .character-cosplay{background:#a7bde2}
-.character-gallery .character-illustration{background:#fff}
 .character-gallery figcaption{display:flex;flex-direction:column;gap:3px;padding:12px 14px;font-family:inherit;letter-spacing:0;font-size:13px;line-height:1.45}
 .character-gallery figcaption strong{font-size:16px;color:#fff;font-weight:650}
 .character-gallery figcaption span{color:var(--muted)}
+.yuu-profile{display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);align-items:start;gap:clamp(22px,4vw,48px);padding:clamp(16px,2.5vw,28px);border:1px solid var(--line);border-radius:14px;background:#0a0d25a0}
+.yuu-portrait{min-width:0;margin:0;align-self:start}
+.yuu-portrait a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.yuu-portrait img{display:block;width:100%;height:auto;object-fit:contain}
+.yuu-info{min-width:0}
+.yuu-name{margin:0;color:white;font-size:clamp(26px,3.2vw,38px);line-height:1.15;letter-spacing:-.035em;overflow-wrap:anywhere}
+.yuu-name-zh{display:block;font-size:clamp(19px,2.2vw,24px);font-weight:600;color:#e2d9ff;letter-spacing:.06em;margin:8px 0 14px}
+.yuu-intro{margin:0 0 20px;font-size:13px;line-height:1.7;color:var(--muted)}
+.yuu-intro [lang="zh-Hans"]{display:block;margin-top:6px}
+.yuu-details{display:block;margin:0}
+.yuu-detail{display:grid;grid-template-columns:minmax(90px,27%) minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.yuu-detail:last-child{border-bottom:1px solid var(--line)}
+.yuu-detail dt{font-weight:650;font-size:14px;line-height:1.5;color:#eef0ff;overflow-wrap:anywhere}
+.yuu-detail dt span{display:block;color:#c2b4f5;font-size:12px;font-weight:500;margin-top:4px}
+.yuu-detail dd{min-width:0;margin:0;font-size:14px;line-height:1.6;color:#fff;overflow-wrap:anywhere}
+.yuu-detail dd>span{display:block}
+.yuu-detail dd>span[lang="zh-Hans"]{margin-top:5px;color:var(--muted);font-size:13px}
+.yuu-detail s{color:var(--muted);font-size:.9em;text-decoration-thickness:1.5px}
+@media(max-width:760px){
+  .yuu-profile{grid-template-columns:minmax(0,1fr);gap:20px}
+  .yuu-portrait{width:min(100%,360px);justify-self:center}
+  .yuu-detail{grid-template-columns:minmax(80px,28%) minmax(0,1fr);gap:12px}
+}
 /* Listening archive: album artwork is the circular play control. */
 .listening-intro{margin:-6px 0 20px;color:var(--muted);font-size:14px}
 .listening-grid-wrap{overflow-x:auto;max-width:100%;padding:2px 1px 10px;scrollbar-color:#929ab880 transparent;scrollbar-width:thin}
@@ -414,14 +436,46 @@ I was home.</blockquote>
 <figure><a class="zoom-image" href="photo/torontoisland.jpg" target="_blank" rel="noopener"><img src="photo/torontoisland.jpg" alt="Toronto Island" loading="lazy" decoding="async"></a><figcaption>Toronto Island</figcaption></figure>
 </div></section>
 <section class="creativity-subsection" id="cosplay-character">
-<p class="eyebrow">CREATIVITY / CHARACTER</p><h2>Cosplay &amp; Character Art</h2>
-<p style="font-size:14px;color:var(--muted);margin:0 0 16px;">
-  Tsuyuki Yuu is my original character, occasionally used as a visual and narrative medium for exploring ideas, thought experiments, and self-reflection.
-</p>
+<p class="eyebrow">CREATIVITY / COSPLAY</p><h2>Cosplay</h2>
 <div class="gallery character-gallery">
 <figure><a class="zoom-image character-cosplay" href="images/cos-saki.jpg" aria-label="Enlarge Saki cosplay"><img src="images/cos-saki.jpg" alt="Saki — Cosplay" width="1080" height="1440" loading="lazy" decoding="async"></a><figcaption><strong>Saki</strong><span>Cosplay</span></figcaption></figure>
-<figure><a class="zoom-image character-illustration" href="images/Tsuyuki.jpg" aria-label="Enlarge Tsuyuki Yuu original character illustration"><img src="images/Tsuyuki.jpg" alt="Tsuyuki Yuu — Original character illustration" width="1383" height="1451" loading="lazy" decoding="async"></a><figcaption><strong>Tsuyuki Yuu</strong><span>Original character illustration</span></figcaption></figure>
 </div></section>
+
+<section class="creativity-subsection" id="character-profile">
+<p class="eyebrow">CREATIVITY / CHARACTER</p><h2>Original Character</h2>
+<div class="yuu-profile">
+  <figure class="yuu-portrait">
+    <a class="zoom-image" href="images/Tsuyuki.jpg" aria-label="Enlarge Tsuyuki Yuu original character illustration">
+      <img src="images/Tsuyuki.jpg" alt="Tsuyuki Yuu — Original character illustration" width="1383" height="1451" loading="lazy" decoding="async">
+    </a>
+  </figure>
+  <div class="yuu-info">
+    <h3 class="yuu-name">Tsuyuki Yuu<span class="yuu-name-zh" lang="zh-Hans">露木 优</span></h3>
+    <p class="yuu-intro">
+      Tsuyuki Yuu is my original character, occasionally used as a visual and narrative medium for exploring ideas, thought experiments, and self-reflection.
+      <span lang="zh-Hans">露木优是我的原创角色，有时作为探索思想、开展思想实验和自我反思的视觉与叙事媒介。</span>
+    </p>
+    <dl class="yuu-details">
+      <div class="yuu-detail">
+        <dt>Height<span lang="zh-Hans">身高</span></dt>
+        <dd><span>165 cm <s>(with shoes on)</s></span><span lang="zh-Hans">165 cm <s>（穿鞋）</s></span></dd>
+      </div>
+      <div class="yuu-detail">
+        <dt>Interests<span lang="zh-Hans">兴趣</span></dt>
+        <dd><span>Listening to music, reading, singing, writing prose, playing rhythm games, composing music, forming a band, experimenting with recipes, and going on adventures.</span><span lang="zh-Hans">听歌、阅读、唱歌、写散文、打音游、作曲、组乐队、研制美食、出门探险</span></dd>
+      </div>
+      <div class="yuu-detail">
+        <dt>Favorite foods<span lang="zh-Hans">喜欢的食物</span></dt>
+        <dd><span>Hot pot, candied hawthorns, dairy products, mashed tuna, poria cakes, and bracken shoots.</span><span lang="zh-Hans">火锅、糖葫芦、奶制品、金枪鱼泥、茯苓饼、蕨菜</span></dd>
+      </div>
+      <div class="yuu-detail">
+        <dt>Fears<span lang="zh-Hans">害怕的事物</span></dt>
+        <dd><span>Tooth extraction and a GPA below 3.7.</span><span lang="zh-Hans">拔牙、GPA 低于 3.7</span></dd>
+      </div>
+    </dl>
+  </div>
+</div>
+</section>
 <section class="creativity-subsection" id="listening-archive">
 <p class="eyebrow">CREATIVITY / LISTENING</p><h2>Listening Archive</h2>
 <p class="listening-intro">One selected track from each of nine genres I enjoy.</p>
