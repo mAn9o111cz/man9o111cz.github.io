@@ -202,6 +202,26 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
     width:min(100%,max(0px,calc((100cqh - 78px) * 622 / 1221)));
   }
 }
+.yuu-name{
+  grid-column:1/-1;
+}
+.yuu-name-zh{
+  margin:0 0 14px;
+}
+@media(min-width:761px){
+  .yuu-profile{
+    row-gap:16px;
+  }
+  .yuu-portrait-stack{
+    top:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .yuu-portrait-stack>a,.yuu-palette{
+    flex-shrink:0;
+  }
+}
 </style>
 <link rel="stylesheet" href="academic/archive.css">
 <script defer src="academic/archive.js"></script>
@@ -471,6 +491,7 @@ I was home.</blockquote>
 <section class="creativity-subsection" id="character-profile">
 <p class="eyebrow">CREATIVITY / CHARACTER</p><h2>Original Character</h2>
 <div class="yuu-profile">
+  <h3 class="yuu-name">Tsuyuki Yuu<span lang="ja">（つゆき ゆう）</span> / Heeyu<span lang="ko">（희유）</span></h3>
   <figure class="yuu-portrait">
     <div class="yuu-portrait-stack">
       <a class="zoom-image" href="images/Tsuyuki.jpg" aria-label="Enlarge Tsuyuki Yuu original character illustration">
@@ -506,7 +527,7 @@ I was home.</blockquote>
     </div>
   </figure>
   <div class="yuu-info">
-    <h3 class="yuu-name">Tsuyuki Yuu<span lang="ja">（つゆき ゆう）</span> / Heeyu<span lang="ko">（희유）</span><span class="yuu-name-zh">露木 優 / 熙优</span></h3>
+    <p class="yuu-name-zh">露木 優 / 熙优</p>
     <p class="yuu-intro">
       Yuu is my original character, occasionally used as a visual and narrative medium for exploring ideas, thought experiments, and self-reflection.
       <span lang="zh-Hans">优是我的原创角色，有时作为探索思想、开展思想实验和自我反思的视觉与叙事媒介。</span>
