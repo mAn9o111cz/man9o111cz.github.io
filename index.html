@@ -175,6 +175,15 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
 .listening-card .audio-error:not([hidden]){grid-column:1/-1;font-size:11px;margin:0;color:#ffd2d2}
 @media(max-width:960px){.listening-card{--disc-size:68px;padding:12px;gap:8px 10px}.listening-card .audio-play.listening-play svg{width:30px;height:30px}}
 @media(max-width:460px){.character-gallery{grid-template-columns:1fr;max-width:380px}}
+/* Yuu: portrait and palette share their width and align with the profile. */
+.yuu-portrait-stack{width:100%;container-type:inline-size}
+.yuu-portrait-stack>a{display:block;border:0;box-shadow:0 0 0 1px var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.yuu-portrait-stack img{display:block;width:100%;height:auto;border-radius:10px}
+.yuu-palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%;height:68px;margin-top:10px;align-items:start}
+.yuu-swatch{min-width:0;display:grid;grid-template-rows:34px 14px 12px;gap:2px;text-align:center;line-height:1.25}
+.yuu-swatch-color{display:block;width:100%;height:34px;background:var(--swatch);border:1px solid #ffffff3d;border-radius:5px}
+.yuu-swatch-name{color:var(--muted);font-size:clamp(8px,3cqw,11px);white-space:nowrap}
+.yuu-swatch-code{color:#c4c9e3;font:clamp(7px,2.8cqw,10px)/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.035em;white-space:nowrap}
 @media (min-width:761px){
   .yuu-profile{
     grid-template-columns:minmax(0,0.72fr) minmax(0,1.28fr);
@@ -183,23 +192,14 @@ header{position:sticky;top:0;z-index:10;background:#080a21cf;backdrop-filter:blu
     position:relative;
     align-self:stretch;
     min-height:0;
+    container-type:size;
   }
-  .yuu-portrait a{
+  .yuu-portrait-stack{
     position:absolute;
-    inset:0;
-    display:flex;
-    align-items:flex-end;
-    justify-content:center;
-    background:transparent;
-    border:0;
-    overflow:visible;
-  }
-  .yuu-portrait img{
-    width:auto;
-    height:auto;
-    max-width:100%;
-    max-height:100%;
-    border-radius:10px;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(100%,max(0px,calc((100cqh - 78px) * 622 / 1221)));
   }
 }
 </style>
@@ -472,9 +472,38 @@ I was home.</blockquote>
 <p class="eyebrow">CREATIVITY / CHARACTER</p><h2>Original Character</h2>
 <div class="yuu-profile">
   <figure class="yuu-portrait">
-    <a class="zoom-image" href="images/Tsuyuki.jpg" aria-label="Enlarge Tsuyuki Yuu original character illustration">
-      <img src="images/Tsuyuki.jpg" alt="Tsuyuki Yuu — Original character illustration" width="1383" height="1451" loading="lazy" decoding="async">
-    </a>
+    <div class="yuu-portrait-stack">
+      <a class="zoom-image" href="images/Tsuyuki.jpg" aria-label="Enlarge Tsuyuki Yuu original character illustration">
+        <img src="images/Tsuyuki.jpg" alt="Tsuyuki Yuu — Original character illustration" width="622" height="1221" loading="lazy" decoding="async">
+      </a>
+      <div class="yuu-palette" role="list" aria-label="Yuu character color palette">
+        <div class="yuu-swatch" role="listitem" style="--swatch:#FBF9E9" title="Cool pale gold / 冷薄金">
+          <span class="yuu-swatch-color" aria-hidden="true"></span>
+          <span class="yuu-swatch-name" lang="zh-Hans">冷薄金</span>
+          <span class="yuu-swatch-code">#FBF9E9</span>
+        </div>
+        <div class="yuu-swatch" role="listitem" style="--swatch:#C5CEE1" title="Ice blue / 冰蓝">
+          <span class="yuu-swatch-color" aria-hidden="true"></span>
+          <span class="yuu-swatch-name" lang="zh-Hans">冰蓝</span>
+          <span class="yuu-swatch-code">#C5CEE1</span>
+        </div>
+        <div class="yuu-swatch" role="listitem" style="--swatch:#F6F5FA" title="Pearl white / 珍珠白">
+          <span class="yuu-swatch-color" aria-hidden="true"></span>
+          <span class="yuu-swatch-name" lang="zh-Hans">珍珠白</span>
+          <span class="yuu-swatch-code">#F6F5FA</span>
+        </div>
+        <div class="yuu-swatch" role="listitem" style="--swatch:#B74460" title="Pomegranate red / 石榴红">
+          <span class="yuu-swatch-color" aria-hidden="true"></span>
+          <span class="yuu-swatch-name" lang="zh-Hans">石榴红</span>
+          <span class="yuu-swatch-code">#B74460</span>
+        </div>
+        <div class="yuu-swatch" role="listitem" style="--swatch:#872E43" title="Wine red / 酒红">
+          <span class="yuu-swatch-color" aria-hidden="true"></span>
+          <span class="yuu-swatch-name" lang="zh-Hans">酒红</span>
+          <span class="yuu-swatch-code">#872E43</span>
+        </div>
+      </div>
+    </div>
   </figure>
   <div class="yuu-info">
     <h3 class="yuu-name">Tsuyuki Yuu<span lang="ja">（つゆき ゆう）</span> / Heeyu<span lang="ko">（희유）</span><span class="yuu-name-zh">露木 優 / 熙优</span></h3>
@@ -488,12 +517,20 @@ I was home.</blockquote>
         <dd><span>165 cm <s>(with shoes on)</s></span><span lang="zh-Hans">165 cm <s>（穿鞋）</s></span></dd>
       </div>
       <div class="yuu-detail">
+        <dt>Birthday<span lang="zh-Hans">生日</span></dt>
+        <dd><span>September 7 — around the White Dew solar term.</span><span lang="zh-Hans">9月7日，白露时节。</span></dd>
+      </div>
+      <div class="yuu-detail">
         <dt>Interests<span lang="zh-Hans">兴趣</span></dt>
-        <dd><span>Listening to music, reading, singing, writing prose, playing rhythm games, composing music, forming a band, snowboarding, experimenting with recipes, and going on adventures.</span><span lang="zh-Hans">听歌、阅读、唱歌、写散文、打音游、作曲、组乐队、单板滑雪、研制美食、出门探险</span></dd>
+        <dd><span>Listening to music, reading, singing, writing prose, playing rhythm games, composing music, forming a band, snowboarding, experimenting with recipes, chatting with AI, and going on adventures.</span><span lang="zh-Hans">听歌、阅读、唱歌、写散文、打音游、作曲、组乐队、单板滑雪、研制美食、和AI聊天、出门探险</span></dd>
       </div>
       <div class="yuu-detail">
         <dt>Favorite foods<span lang="zh-Hans">喜欢的食物</span></dt>
         <dd><span>Hot pot, candied hawthorns, dairy products, mashed tuna, poria cakes, and bracken shoots.</span><span lang="zh-Hans">火锅、糖葫芦、奶制品、金枪鱼泥、茯苓饼、蕨菜</span></dd>
+      </div>
+      <div class="yuu-detail">
+        <dt>Likes<span lang="zh-Hans">喜欢的东西</span></dt>
+        <dd><span>Exquisite, ornate music; lilies / yuri <s>(double meaning)</s>; slightly weighty things that provoke thought; and cats.</span><span lang="zh-Hans">精妙华丽的音乐、百合<s>（双关）</s>、让人陷入思考的略微沉重事物、猫</span></dd>
       </div>
       <div class="yuu-detail">
         <dt>Fears<span lang="zh-Hans">害怕的事物</span></dt>
