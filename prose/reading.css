@@ -1,0 +1,79 @@
+/* Shared typography and layout for the independent prose collection. */
+:root {
+  color-scheme:dark;
+  --ink:#f4f4ff;
+  --muted:#d6d8eb;
+  --accent:#b6e9ff;
+  --line:#d6d9ff35;
+  --serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;
+}
+*{box-sizing:border-box}
+html{background:#090b22;scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#07091bdf,#07091be8),url('../images/jellyfish.jpg') center/cover no-repeat}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:3px}
+.reading-shell{width:min(800px,calc(100% - 48px));margin:0 auto;padding:38px 0 56px}
+.reading-back{display:inline-block;margin-bottom:38px;font-size:13px;color:var(--muted)}
+.reading-back:hover{color:var(--accent)}
+.reading-paper{padding:clamp(22px,5vw,52px);border:1px solid var(--line);border-radius:16px;background:#090c24c9;min-width:0}
+.essay-header,.collection-header{padding-bottom:28px;border-bottom:1px solid var(--line)}
+.essay-number{margin:0 0 13px;color:#c2b4f5;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em}
+.essay-title,.collection-title{font-family:var(--serif);font-size:clamp(34px,6vw,53px);line-height:1.25;font-weight:600;margin:0;overflow-wrap:anywhere;letter-spacing:.015em}
+.essay-title-en,.collection-title-zh{display:block;font-weight:400;font-size:clamp(23px,4vw,36px);margin:8px 0 0;color:#e2d9ff;line-height:1.32}
+.essay-title-en{font-style:italic}
+.essay-theme{margin:23px 0 0;font-family:var(--serif);font-size:clamp(16px,2.6vw,20px);line-height:1.7;color:#e2e4f4}
+.essay-theme span{display:block}
+.essay-theme [lang="en"]{font-style:italic;font-size:.9em;color:var(--muted);margin-top:4px}
+.essay-meta{margin:15px 0 0;font-size:13px;color:var(--muted)}
+.essay-meta span{display:block}
+.essay-note{font-size:13px;line-height:1.65;color:var(--muted);margin:20px 0 0;padding:9px 0 9px 13px;border-left:2px solid #c2b4f561}
+.essay-note span{display:block}
+.essay-note span+span{margin-top:4px}
+.essay-jump{display:inline-block;margin-top:19px;font-size:13px}
+.essay-language{padding:34px 0 4px;min-width:0;scroll-margin-top:24px}
+.essay-language h2{font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;color:#c2b4f5;margin:0 0 24px}
+.essay-text{font-family:var(--serif);font-size:clamp(17px,2.2vw,19px);line-height:2.05;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.essay-text[lang="en"]{font-size:clamp(17px,2.1vw,19px);line-height:1.95;color:#e1e3f4}
+.essay-text p{margin:0 0 1.35em}
+.essay-text p:last-child{margin-bottom:0}
+.essay-text h3{line-height:1.55;font-size:1.1em;font-weight:600;margin:1.4em 0 .8em}
+.essay-text blockquote{margin:1.6em 0;padding:0 0 0 16px;border-left:2px solid #c2b4f561;color:var(--muted)}
+.essay-text figure{margin:1.6em 0}
+.essay-text img{display:block;max-width:100%;height:auto;margin:auto;border-radius:8px}
+.essay-text figcaption{color:var(--muted);font:13px/1.6 system-ui,sans-serif;text-align:center;margin-top:8px}
+.essay-placeholder{font-size:15px;line-height:1.8;margin:0;color:var(--muted);opacity:.85}
+.essay-divider{border:0;border-top:1px solid var(--line);margin:38px 0 0}
+.essay-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;border-top:1px solid var(--line);padding-top:25px;margin-top:50px}
+.essay-nav-item{min-width:0;display:flex;flex-direction:column;gap:5px;color:var(--ink);overflow-wrap:anywhere}
+.essay-nav-item.next{text-align:right;grid-column:2}
+.essay-nav-label{font-size:12px;color:var(--muted)}
+.essay-nav-title{font-family:var(--serif);font-size:17px;line-height:1.5}
+.essay-nav-en{font-family:var(--serif);font-size:14px;color:var(--muted);font-style:italic}
+.essay-list-back{grid-column:1/-1;justify-self:center;font-size:14px;margin-top:9px}
+.essay-footer{border-top:1px solid var(--line);padding:18px 0 0;margin-top:36px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.collection-title-zh{font-style:normal;font-size:clamp(23px,4vw,32px)}
+.collection-list{margin:12px 0 0;padding:0;list-style:none}
+.collection-entry{border-bottom:1px solid var(--line)}
+.collection-entry:last-child{border:0}
+.collection-entry-link{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:15px;padding:21px 0;color:var(--ink);text-decoration:none;border-radius:5px;transition:background-color .2s}
+.collection-entry-link:hover{background:#ffffff06;text-decoration:none}
+.collection-entry-num{font:12px/1.7 ui-monospace,monospace;color:var(--muted);padding-top:4px}
+.collection-entry-title{font-family:var(--serif);font-size:clamp(19px,3vw,25px);line-height:1.4;display:block;font-weight:600;overflow-wrap:anywhere}
+.collection-entry-title-en{display:block;font-family:var(--serif);font-size:clamp(15px,2.2vw,19px);font-style:italic;color:#e2d9ff}
+.collection-entry-theme{display:block;margin-top:5px;font-size:13px;line-height:1.6;color:var(--muted)}
+.collection-entry-theme span{display:block}
+.collection-entry-status{display:flex;flex-direction:column;align-items:flex-end;gap:7px;color:var(--muted);font-size:11px;text-align:right;white-space:nowrap}
+.collection-entry-arrow{color:var(--accent);font-size:16px}
+@media(max-width:620px){
+  .reading-shell{width:calc(100% - 28px);padding:23px 0 36px}
+  .reading-back{margin-bottom:22px}
+  .reading-paper{padding:23px 18px;border-radius:12px}
+  .essay-language{padding-top:27px}
+  .essay-divider{margin-top:29px}
+  .essay-navigation{gap:12px;margin-top:37px}
+  .collection-entry-link{grid-template-columns:22px minmax(0,1fr) auto;gap:8px}
+  .collection-entry-status{max-width:62px;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.collection-entry-link{transition:none}}
